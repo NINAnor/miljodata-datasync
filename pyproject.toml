@@ -29,7 +29,7 @@ dependencies = [
   "typer>=0.20.0",
   "pygeometa[gbif] @ git+https://github.com/geopython/pygeometa@250498082ddf098f61c8ca3fb0e40402753c9191#egg=pygeometa",
   "orjson>=3.11.4",
-  "duckdb<2.0.0",
+  "duckdb>=2.0,<2.1",
   "lxml>=6.1.0",
   "openpyxl>=3.1.5",
   "python-calamine>=0.6.1",
