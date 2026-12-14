@@ -97,13 +97,9 @@ def filter_data(
         return
 
     log.debug("Available columns for filtering", columns=filter_resources_raw.columns)
-    filter_resources = (
-        filter_resources_raw.filter(
-            ColumnExpression("publication_date") <= FunctionExpression("CURRENT_DATE")
-        )
-        .order("publication_date DESC, entity_description__main_title ASC")
-        .distinct()
-    )
+    filter_resources = filter_resources_raw.filter(
+        ColumnExpression("publication_date") <= FunctionExpression("CURRENT_DATE")
+    ).distinct()
     log.info("Resources count", all=len(resources), filtered=len(filter_resources))
 
     filters_by_column = defaultdict(list)
@@ -142,6 +138,10 @@ def filter_data(
         for condition in conditions[1:]:
             combined_condition = combined_condition | condition
         filter_resources = filter_resources.filter(combined_condition)
+
+    filter_resources = filter_resources.order(
+        "publication_date DESC, entity_description__main_title ASC"
+    )
 
     log.debug("Filtered resources count", count=len(filter_resources))
     output_path = f"s3://{storage_bucket}/{storage_prefix}/{resource_name}.parquet"
