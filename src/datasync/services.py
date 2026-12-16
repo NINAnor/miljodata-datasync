@@ -103,8 +103,8 @@ def services_to_parquet(
     project_name || '__' || module_name as id,
     title,
     description,
-    '{' || array_to_string(list_transform(keywords, x -> '"'||x||'"' ), ',') || '}' as keywords,
-    '{' || array_to_string(list_transform(technologies, x -> '"'||x||'"' ), ',') || '}' as technologies,
+    '{' || array_to_string(list_transform(keywords, lambda x: '"'||x||'"' ), ',') || '}' as keywords,
+    '{' || array_to_string(list_transform(technologies, lambda x: '"'||x||'"' ), ',') || '}' as technologies,
     """).write_parquet(  # noqa: E501
         f"s3://{bucket}{prefix}/services_service.parquet", overwrite=True
     )

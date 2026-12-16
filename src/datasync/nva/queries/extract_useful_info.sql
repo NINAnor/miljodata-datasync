@@ -241,7 +241,7 @@ AND ai.source_name = 'nva@sikt'
                     ELSE list_slice(list_slice(p, 1, -1), 1, 2)
                     END
                 END,
-                x -> substr(x, 1, 1) || '.'
+                lambda x: substr(x, 1, 1) || '.'
             ),
             ''
             )
