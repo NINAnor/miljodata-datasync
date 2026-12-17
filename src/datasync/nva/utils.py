@@ -31,7 +31,8 @@ class NvaClient(RESTClient):
 
         match parts:
             case ["search", "resources"]:
-                params |= {"size": 250}
+                # 250 triggers a 500 from NVA for some queries (e.g. COAT project)
+                params |= {"size": 100}
             case ["cristin", "organization", _, "persons" | "projects"]:
                 params |= {"results": 1000}
 
