@@ -155,7 +155,6 @@ def services_to_parquet(
     conn.from_arrow(df).select("""
     project_name || '__' || module_name as from_service_id,
     unnest(related_projects) as to_service_id
-    ;
     """).write_parquet(
         f"s3://{bucket}{prefix}/services_servicerelated.parquet", overwrite=True
     )
